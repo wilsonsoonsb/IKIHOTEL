@@ -1,0 +1,117 @@
+---
+// Enquiry form — front-end only for now.
+// TODO: wire `action` to a Formspree endpoint (or email handler) to receive
+// submissions, e.g. action="https://formspree.io/f/your-id" method="POST".
+---
+
+<section id="contact" class="section bg-sand-deep/60">
+  <div class="container-iki grid gap-14 md:grid-cols-2">
+    <div>
+      <p class="eyebrow reveal">Reservations</p>
+      <h2 class="reveal mt-5 text-4xl leading-tight md:text-5xl" style="transition-delay: 60ms;">
+        Begin your <span class="italic text-wood">stay</span>
+      </h2>
+      <p class="reveal mt-6 text-lg leading-relaxed text-stone" style="transition-delay: 120ms;">
+        Tell us your dates and we’ll craft a stay around you. We reply to every
+        enquiry personally, usually within a day.
+      </p>
+
+      <div class="reveal mt-8 space-y-3 text-stone" style="transition-delay: 180ms;">
+        <p>
+          <span class="eyebrow">Email</span><br />
+          <a href="mailto:stay@ikihotel.example.com" class="text-lg text-charcoal hover:text-wood">
+            stay@ikihotel.example.com
+          </a>
+        </p>
+        <p>
+          <span class="eyebrow">Phone</span><br />
+          <a href="tel:+810000000000" class="text-lg text-charcoal hover:text-wood">
+            +81 (0)00 000 0000
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <form
+      class="card reveal space-y-5 p-8"
+      style="transition-delay: 120ms;"
+      action="#"
+      method="POST"
+      data-enquiry-form
+      novalidate
+    >
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block">
+          <span class="eyebrow">Name</span>
+          <input
+            type="text"
+            name="name"
+            required
+            class="mt-2 w-full rounded-xl border border-charcoal/15 bg-white/70 px-4 py-3 text-charcoal outline-none transition focus:border-clay-deep"
+          />
+        </label>
+        <label class="block">
+          <span class="eyebrow">Email</span>
+          <input
+            type="email"
+            name="email"
+            required
+            class="mt-2 w-full rounded-xl border border-charcoal/15 bg-white/70 px-4 py-3 text-charcoal outline-none transition focus:border-clay-deep"
+          />
+        </label>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block">
+          <span class="eyebrow">Arrive</span>
+          <input
+            type="date"
+            name="arrive"
+            class="mt-2 w-full rounded-xl border border-charcoal/15 bg-white/70 px-4 py-3 text-charcoal outline-none transition focus:border-clay-deep"
+          />
+        </label>
+        <label class="block">
+          <span class="eyebrow">Depart</span>
+          <input
+            type="date"
+            name="depart"
+            class="mt-2 w-full rounded-xl border border-charcoal/15 bg-white/70 px-4 py-3 text-charcoal outline-none transition focus:border-clay-deep"
+          />
+        </label>
+      </div>
+
+      <label class="block">
+        <span class="eyebrow">Your message</span>
+        <textarea
+          name="message"
+          rows="4"
+          required
+          class="mt-2 w-full rounded-xl border border-charcoal/15 bg-white/70 px-4 py-3 text-charcoal outline-none transition focus:border-clay-deep"
+        ></textarea>
+      </label>
+
+      <button type="submit" class="btn-primary w-full">Send Enquiry</button>
+      <p class="hidden text-center text-sm text-wood" data-form-status role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Lightweight client-side validation + friendly confirmation.
+  // Replace with a real submission once the form `action` is wired up.
+  const form = document.querySelector('[data-enquiry-form]') as HTMLFormElement | null;
+  const status = document.querySelector('[data-form-status]') as HTMLElement | null;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    if (status) {
+      status.textContent = 'Thank you — we’ll be in touch shortly. ✦';
+      status.classList.remove('hidden');
+    }
+    form.reset();
+  });
+</script>

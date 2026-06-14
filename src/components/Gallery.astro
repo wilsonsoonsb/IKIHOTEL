@@ -1,0 +1,53 @@
+---
+// Responsive masonry-style image grid. Swap the SVG placeholders in
+// /public/images for real photography (keep the file names or update here).
+const images = [
+  { src: '/images/gallery-1.svg', alt: 'Sunlit tatami room', span: 'row-span-2' },
+  { src: '/images/gallery-2.svg', alt: 'Hinoki bath by the window', span: '' },
+  { src: '/images/gallery-3.svg', alt: 'Kaiseki course on ceramic', span: '' },
+  { src: '/images/gallery-4.svg', alt: 'Moss garden path', span: 'row-span-2' },
+  { src: '/images/gallery-5.svg', alt: 'Veranda over the sea', span: '' },
+  { src: '/images/gallery-6.svg', alt: 'Lantern at dusk', span: '' },
+];
+---
+
+<section id="gallery" class="section bg-ink text-sand">
+  <div class="container-iki">
+    <div class="max-w-2xl">
+      <p class="eyebrow reveal text-clay">Gallery</p>
+      <h2 class="reveal mt-5 text-4xl leading-tight text-sand md:text-5xl" style="transition-delay: 60ms;">
+        A look around <span class="italic text-clay">Iki</span>
+      </h2>
+    </div>
+
+    <div class="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-3">
+      {
+        images.map((img, i) => (
+          <figure
+            class={`reveal overflow-hidden rounded-2xl ${img.span}`}
+            style={`transition-delay: ${i * 70}ms;`}
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+            />
+          </figure>
+        ))
+      }
+    </div>
+
+    <p class="reveal mt-10 text-center text-sand/60">
+      More on our Instagram —
+      <a
+        href="https://www.instagram.com/ikihotel/"
+        target="_blank"
+        rel="noopener"
+        class="text-clay underline-offset-4 hover:underline"
+      >
+        @ikihotel
+      </a>
+    </p>
+  </div>
+</section>

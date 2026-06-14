@@ -1,0 +1,50 @@
+---
+const experiences = [
+  {
+    icon: '🍵',
+    title: 'Kaiseki Dining',
+    body: 'A seasonal tasting menu drawn from the island and the sea, served course by quiet course.',
+  },
+  {
+    icon: '♨️',
+    title: 'Hinoki Onsen',
+    body: 'Soak in mineral water and cypress steam as the light fades over the water.',
+  },
+  {
+    icon: '🌿',
+    title: 'Garden Wellness',
+    body: 'Dawn stretching, tea ceremony, and slow walks through moss and stone.',
+  },
+  {
+    icon: '⛩️',
+    title: 'Island Wandering',
+    body: 'Shrines, fishing coves, and hidden beaches — a guide if you wish, solitude if you prefer.',
+  },
+];
+---
+
+<section id="experiences" class="section">
+  <div class="container-iki">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow reveal">Experiences</p>
+      <h2 class="reveal mt-5 text-4xl leading-tight md:text-5xl" style="transition-delay: 60ms;">
+        Days made of <span class="italic text-wood">small rituals</span>
+      </h2>
+      <p class="reveal mt-6 text-lg leading-relaxed text-stone" style="transition-delay: 120ms;">
+        Nothing is rushed here. Choose as much or as little as your stay needs.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        experiences.map((e, i) => (
+          <div class="card reveal p-8 text-center" style={`transition-delay: ${i * 80}ms;`}>
+            <div class="text-4xl">{e.icon}</div>
+            <h3 class="mt-5 text-xl">{e.title}</h3>
+            <p class="mt-3 leading-relaxed text-stone">{e.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

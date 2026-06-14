@@ -1,0 +1,73 @@
+---
+const rooms = [
+  {
+    name: 'Tatami Suite',
+    img: '/images/room-1.svg',
+    desc: 'Cedar floors, low futon bedding, and shoji screens that fold the morning light into soft gold.',
+    size: '32 m²',
+    guests: '2 guests',
+    from: '¥38,000',
+  },
+  {
+    name: 'Ocean Engawa',
+    img: '/images/room-2.svg',
+    desc: 'A private timber veranda over the water. Wake to the tide, soak in a hinoki bath, watch the sky turn.',
+    size: '46 m²',
+    guests: '2 guests',
+    from: '¥56,000',
+  },
+  {
+    name: 'Garden Pavilion',
+    img: '/images/room-3.svg',
+    desc: 'A standalone retreat wrapped in moss garden and quiet. Space enough for a family to slow down together.',
+    size: '64 m²',
+    guests: '4 guests',
+    from: '¥82,000',
+  },
+];
+---
+
+<section id="rooms" class="section bg-sand-deep/50">
+  <div class="container-iki">
+    <div class="max-w-2xl">
+      <p class="eyebrow reveal">Rooms &amp; Suites</p>
+      <h2 class="reveal mt-5 text-4xl leading-tight md:text-5xl" style="transition-delay: 60ms;">
+        Rooms that hold the <span class="italic text-wood">light</span>
+      </h2>
+      <p class="reveal mt-6 text-lg leading-relaxed text-stone" style="transition-delay: 120ms;">
+        Eleven rooms, each composed by hand. Natural materials, generous quiet,
+        and a view of either the garden or the open sea.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-7 md:grid-cols-3">
+      {
+        rooms.map((r, i) => (
+          <article class="card reveal overflow-hidden" style={`transition-delay: ${i * 100}ms;`}>
+            <div
+              class="aspect-[4/3] bg-cover bg-center"
+              style={`background-image: url('${r.img}')`}
+              role="img"
+              aria-label={r.name}
+            />
+            <div class="p-7">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-2xl">{r.name}</h3>
+                <span class="whitespace-nowrap text-sm text-stone">
+                  from <span class="text-charcoal">{r.from}</span>
+                </span>
+              </div>
+              <p class="mt-3 leading-relaxed text-stone">{r.desc}</p>
+              <div class="mt-5 flex items-center gap-4 text-xs uppercase tracking-wide2 text-clay-deep">
+                <span>{r.size}</span>
+                <span class="h-1 w-1 rounded-full bg-clay" />
+                <span>{r.guests}</span>
+              </div>
+              <a href="#contact" class="btn-ghost mt-6 w-full">Reserve</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

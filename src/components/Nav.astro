@@ -1,0 +1,111 @@
+---
+const links = [
+  { href: '#about', label: 'The Iki Way' },
+  { href: '#rooms', label: 'Rooms' },
+  { href: '#experiences', label: 'Experiences' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#location', label: 'Location' },
+];
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+  data-nav
+>
+  <nav class="container-iki flex items-center justify-between px-6 py-5">
+    <a
+      href="#top"
+      class="font-serif text-2xl tracking-wide2 text-charcoal"
+      aria-label="Iki Hotel — home"
+    >
+      iki<span class="text-clay-deep">.</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="text-sm text-charcoal/70 transition-colors hover:text-charcoal"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn-primary hidden sm:inline-flex">Book Now</a>
+      <button
+        type="button"
+        class="md:hidden text-charcoal"
+        aria-label="Open menu"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    class="hidden border-t border-charcoal/10 bg-sand/95 backdrop-blur md:hidden"
+    data-mobile-menu
+  >
+    <ul class="container-iki flex flex-col gap-1 px-6 py-4">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="block rounded-xl px-3 py-3 text-charcoal/80 hover:bg-white/60"
+              data-mobile-link
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="#contact" class="btn-primary mt-2 w-full" data-mobile-link>Book Now</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector('[data-nav]');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+
+  // Translucent → solid backdrop as the page scrolls
+  const onScroll = () => {
+    if (window.scrollY > 24) {
+      nav?.classList.add('bg-sand/85', 'backdrop-blur', 'shadow-[0_1px_0_rgba(43,40,37,0.08)]');
+    } else {
+      nav?.classList.remove('bg-sand/85', 'backdrop-blur', 'shadow-[0_1px_0_rgba(43,40,37,0.08)]');
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu open/close
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(open === false));
+  });
+  document.querySelectorAll('[data-mobile-link]').forEach((link) =>
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>

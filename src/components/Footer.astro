@@ -1,0 +1,51 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-sand/70">
+  <div class="container-iki px-6 py-16">
+    <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <a href="#top" class="font-serif text-3xl tracking-wide2 text-sand">
+          iki<span class="text-clay">.</span>
+        </a>
+        <p class="mt-4 leading-relaxed">
+          A boutique retreat shaped by quiet, refined calm. Less, done beautifully.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-12">
+        <nav>
+          <p class="eyebrow text-clay">Explore</p>
+          <ul class="mt-4 space-y-2">
+            <li><a href="#about" class="hover:text-sand">The Iki Way</a></li>
+            <li><a href="#rooms" class="hover:text-sand">Rooms</a></li>
+            <li><a href="#experiences" class="hover:text-sand">Experiences</a></li>
+            <li><a href="#gallery" class="hover:text-sand">Gallery</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="eyebrow text-clay">Connect</p>
+          <ul class="mt-4 space-y-2">
+            <li>
+              <a
+                href="https://www.instagram.com/ikihotel/"
+                target="_blank"
+                rel="noopener"
+                class="hover:text-sand">Instagram</a>
+            </li>
+            <li><a href="mailto:stay@ikihotel.example.com" class="hover:text-sand">Email us</a></li>
+            <li><a href="#contact" class="hover:text-sand">Book a stay</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-14 flex flex-col gap-3 border-t border-sand/15 pt-8 text-sm text-sand/50 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} Iki Hotel. All rights reserved.</p>
+      <p>Iki Island · Nagasaki · Japan</p>
+    </div>
+  </div>
+</footer>

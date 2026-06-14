@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ * Iki Hotel — global base styles
+ * Color tokens live in tailwind.config.mjs (warm wabi-sabi palette).
+ * ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* offset anchored sections for the fixed nav */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-sand text-charcoal font-sans antialiased;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif font-medium tracking-tight;
+  }
+
+  ::selection {
+    background-color: theme('colors.clay.DEFAULT');
+    color: theme('colors.ink');
+  }
+}
+
+@layer components {
+  /* Section rhythm */
+  .section {
+    @apply px-6 py-24 sm:py-28 md:py-32;
+  }
+  .container-iki {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  /* Small caps eyebrow label used above section headings */
+  .eyebrow {
+    @apply text-xs uppercase tracking-wide2 text-clay-deep font-sans font-medium;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition-all duration-300 ease-out;
+  }
+  .btn-primary {
+    @apply btn bg-wood text-sand hover:bg-charcoal hover:-translate-y-0.5 shadow-sm hover:shadow-md;
+  }
+  .btn-ghost {
+    @apply btn border border-charcoal/20 text-charcoal hover:border-charcoal/50 hover:-translate-y-0.5;
+  }
+  .btn-light {
+    @apply btn bg-sand/90 text-charcoal hover:bg-sand;
+  }
+
+  /* Glassy rounded card — the recurring Zen-inspired surface */
+  .card {
+    @apply rounded-3xl border border-charcoal/5 bg-white/50 backdrop-blur-sm transition-all duration-500 ease-out;
+  }
+  .card:hover {
+    @apply border-clay/40 -translate-y-1 shadow-[0_20px_40px_-24px_rgba(43,40,37,0.45)];
+  }
+}
+
+/* Scroll-reveal: elements start hidden, .is-visible reveals them.
+   Falls back to visible if JS/IntersectionObserver is unavailable. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

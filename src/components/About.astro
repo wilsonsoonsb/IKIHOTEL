@@ -1,0 +1,53 @@
+---
+const principles = [
+  {
+    kanji: '粋',
+    title: 'Iki',
+    body: 'Effortless, understated chic. Nothing excessive, nothing missing — only what matters, done beautifully.',
+  },
+  {
+    kanji: '侘寂',
+    title: 'Wabi-sabi',
+    body: 'Beauty in the imperfect and impermanent. Natural materials, honest textures, the patina of time.',
+  },
+  {
+    kanji: '間',
+    title: 'Ma',
+    body: 'The art of negative space. Room to breathe, to pause, to let quiet do the work.',
+  },
+];
+---
+
+<section id="about" class="section">
+  <div class="container-iki grid items-center gap-16 md:grid-cols-2">
+    <div>
+      <p class="eyebrow reveal">The Iki Way</p>
+      <h2 class="reveal mt-5 text-4xl leading-tight md:text-5xl" style="transition-delay: 60ms;">
+        A philosophy of<br /><span class="italic text-wood">less, done beautifully</span>
+      </h2>
+      <p class="reveal mt-6 text-lg leading-relaxed text-stone" style="transition-delay: 120ms;">
+        We built Iki for travellers who measure luxury in stillness. Every room,
+        every meal, every view is composed to quiet the mind. No noise, no
+        clutter — just warm light, the scent of cedar, and the sea close enough
+        to hear.
+      </p>
+      <p class="reveal mt-4 text-lg leading-relaxed text-stone" style="transition-delay: 180ms;">
+        Stay with us and let the days grow soft at the edges.
+      </p>
+    </div>
+
+    <div class="grid gap-5">
+      {
+        principles.map((p, i) => (
+          <div class="card reveal flex items-start gap-5 p-7" style={`transition-delay: ${i * 90}ms;`}>
+            <span class="font-serif text-4xl text-clay-deep">{p.kanji}</span>
+            <div>
+              <h3 class="text-xl">{p.title}</h3>
+              <p class="mt-2 leading-relaxed text-stone">{p.body}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
