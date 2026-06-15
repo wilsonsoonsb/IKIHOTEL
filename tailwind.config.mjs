@@ -14,7 +14,11 @@ export default {
           DEFAULT: '#C8A98A', // warm accent
           deep: '#B08968', // deeper accent / hover
         },
-        wood: '#7A5C45', // deep warm brown — buttons / strong accents
+        terracotta: {
+          DEFAULT: '#B0573C', // Ipoh terracotta — primary brand accent
+          deep: '#8F4530', // deeper terracotta / hover
+        },
+        wood: '#7A5C45', // deep warm timber — strong accents
         charcoal: '#2B2825', // primary text / dark sections
         stone: '#8C857B', // muted text
         ink: '#26211C', // dark section base

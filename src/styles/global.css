@@ -48,7 +48,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition-all duration-300 ease-out;
   }
   .btn-primary {
-    @apply btn bg-wood text-sand hover:bg-charcoal hover:-translate-y-0.5 shadow-sm hover:shadow-md;
+    @apply btn bg-terracotta text-sand hover:bg-terracotta-deep hover:-translate-y-0.5 shadow-sm hover:shadow-md;
   }
   .btn-ghost {
     @apply btn border border-charcoal/20 text-charcoal hover:border-charcoal/50 hover:-translate-y-0.5;
